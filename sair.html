@@ -1,0 +1,8 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diamonds Team</title><meta name="robots" content="noindex">
+<style>body{font-family:system-ui,Arial,sans-serif;max-width:480px;margin:40px auto;padding:0 16px;color:#1b1f3a;font-size:17px}h2{color:#141a5a}button{font:inherit;font-size:18px;padding:14px 20px;border:0;border-radius:10px;background:#141a5a;color:#fff;cursor:pointer}</style></head>
+<body><h2>Diamonds Team</h2><div id="c"></div>
+<script>
+var E="https://script.google.com/macros/s/AKfycbyXAzgxTZDuzYyK2X_rBE5vUZzazwgrdGRIzFicsQt08-G-WmCc24EQs58aTZVRffoC/exec",q=new URLSearchParams(location.search),em=q.get("e")||"",s=q.get("s")||"",c=document.getElementById("c");
+if(!em||!s){c.innerHTML="<p>Este link não é válido.</p>"}else{c.innerHTML='<p>Queres deixar de receber os nossos emails?</p><button id="b">Sim, não quero receber mais emails</button><p id="m"></p>';
+document.getElementById("b").onclick=function(){var b=this;b.disabled=true;fetch(E,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain"},body:JSON.stringify({x:"sair",e:em,s:s})}).then(function(r){return r.json()}).then(function(r){document.getElementById("m").textContent=r.m||"Não foi possível. Tenta outra vez.";}).catch(function(){b.disabled=false;document.getElementById("m").textContent="Sem ligação. Tenta outra vez."})}}
+</script></body></html>
