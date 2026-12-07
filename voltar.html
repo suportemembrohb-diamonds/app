@@ -1,0 +1,25 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diamonds Team</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:linear-gradient(160deg,#141a5a,#2f43c9 70%,#1a6f9e);min-height:100vh;color:#1b1f3a;font-size:17px;line-height:1.5}
+main{max-width:480px;margin:0 auto;padding:28px 16px 40px}
+.b{color:#fff;font-weight:800;font-size:1.3rem;text-align:center;margin:8px 0 18px}.b small{display:block;font-weight:500;font-size:.72rem;letter-spacing:.18em;opacity:.8}
+.c{background:#fff;border-radius:22px;padding:26px 22px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+h1{font-size:1.45rem;line-height:1.25;margin:0 0 10px;color:#141a5a}p{margin:0 0 12px;color:#3d4668}ul{margin:0 0 14px;padding-left:20px;color:#3d4668}li{margin:4px 0}
+.btn{display:block;width:100%;font:inherit;font-weight:700;font-size:1.08rem;text-align:center;text-decoration:none;padding:16px 18px;border:0;border-radius:14px;background:#C9A23F;color:#1b1405;cursor:pointer;margin-top:6px}
+.btn.g{background:#fff;color:#141a5a;border:2px solid #d9deef;margin-top:10px}.btn:disabled{opacity:.6}
+.m{min-height:1.4em;color:#b3261e;font-size:.95rem;margin-top:10px}.f{font-size:.82rem;color:#7a829f;margin-top:14px}
+.sp{width:34px;height:34px;border:4px solid #e3e7f5;border-top-color:#2f43c9;border-radius:50%;margin:18px auto;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
+</style></head>
+<body><main><div class="b">Diamonds Team<small>ACOMPANHAMENTO</small></div><div class="c" id="c"><div class="sp"></div></div></main>
+<script>
+var E="https://script.google.com/macros/s/AKfycbyXAzgxTZDuzYyK2X_rBE5vUZzazwgrdGRIzFicsQt08-G-WmCc24EQs58aTZVRffoC/exec",cod=(new URLSearchParams(location.search).get("c")||"").replace(/[^0-9a-f]/g,""),c=document.getElementById("c");
+function h(s){return String(s==null?"":s).replace(/[&<>"]/g,function(x){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[x]})}
+function call(ok,cb){fetch(E,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({x:"voltar",c:cod,ok:ok})}).then(function(r){return r.json()}).then(cb).catch(function(){cb({ok:false,erro:"Sem ligação. Tenta outra vez."})})}
+function feito(n){c.innerHTML='<h1>Está feito'+(n?", "+h(n):"")+'.</h1><p>Bem-vindo/a de volta. Enviámos-te agora um email com o primeiro passo. Se não o vires, espreita a pasta de spam ou de promoções.</p><p>Se quiseres, entra já na comunidade de clientes: é onde partilhamos ideias simples para o dia a dia.</p><a class="btn" href="https://chat.whatsapp.com/Lw27QWMqIeS5FPHxc7CYpN" rel="noopener">Entrar na comunidade</a><a class="btn g" href="https://wa.me/351914009895?text=Ol%C3%A1!%20Acabei%20de%20voltar%20ao%20acompanhamento%20da%20Diamonds%20Team." rel="noopener">Falar connosco no WhatsApp</a><p class="f">Os resultados variam de pessoa para pessoa.</p>'}
+function erro(t){c.innerHTML='<h1>Este link não abriu</h1><p>'+h(t)+'</p><p>Podes responder ao email que recebeste e nós tratamos de tudo.</p>'}
+if(cod.length!==20){erro("O link não está completo.")}else{call(false,function(r){
+  if(!r.ok){erro(r.erro||"Tenta outra vez daqui a pouco.");return}
+  if(r.ja){feito(r.nome);return}
+  c.innerHTML='<h1>'+(r.nome?h(r.nome)+", q":"Q")+'ueres o acompanhamento da Diamonds Team?</h1><p>Ao tocares no botão, passas a receber:</p><ul><li>uma ideia simples por semana, por email;</li><li>alguém da equipa disponível por mensagem, sem custo adicional;</li><li>o convite para a comunidade de clientes.</li></ul><p>Podes sair quando quiseres, com um toque, em qualquer email.</p><button class="btn" id="b" type="button">Sim, quero</button><div class="m" id="m" role="alert"></div><p class="f">Autorizas a Diamonds Team a enviar-te emails de acompanhamento e a contactar-te por WhatsApp.</p>';
+  document.getElementById("b").onclick=function(){var b=this;b.disabled=true;b.textContent="A tratar…";call(true,function(x){if(!x.ok){b.disabled=false;b.textContent="Sim, quero";document.getElementById("m").textContent=x.erro||"Não foi possível. Tenta outra vez.";return}feito(x.nome)})}})}
+</script></body></html>
