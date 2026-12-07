@@ -52,13 +52,31 @@ function h(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {
 function val(id){var e=document.getElementById(id);return e?e.value.trim():""}
 function wait(t){gc.innerHTML='<div class="g-spin"></div><p style="text-align:center">'+h(t)+'</p>'}
 function login(msg){document.getElementById("gate").hidden=false;
-  gc.innerHTML='<h1>Entrar</h1><p>O teu número de distribuidor Herbalife e o teu PIN.</p><label for="gi">Número de distribuidor</label><input id="gi" inputmode="numeric" autocomplete="username" placeholder="Só os números"><label for="gp">PIN (4 a 6 números)</label><input id="gp" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6"><div class="g-err" id="ge" role="alert">'+h(msg||"")+'</div><button class="g-btn" id="gb" type="button">Entrar</button><button class="g-lnk" id="gs" type="button">É a minha primeira vez</button><p style="text-align:center;font-size:.82rem">Esqueceste-te do PIN? Fala com o teu patrocinador.</p>';
+  gc.innerHTML='<h1>Entrar</h1><p>O teu número de distribuidor Herbalife e o teu PIN.</p><label for="gi">Número de distribuidor</label><input id="gi" inputmode="numeric" autocomplete="username" placeholder="Só os números"><label for="gp">PIN (4 a 6 números)</label><input id="gp" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6"><div class="g-err" id="ge" role="alert">'+h(msg||"")+'</div><button class="g-btn" id="gb" type="button">Entrar</button><button class="g-lnk" id="gs" type="button">É a minha primeira vez</button><button class="g-lnk" id="gf" type="button">Esqueci-me do PIN</button>';
+  document.getElementById("gf").onclick=function(){esq(val("gi"))};
   var li=ld("ema_id");if(li)document.getElementById("gi").value=li;
   document.getElementById("gb").onclick=function(){go("login")};document.getElementById("gs").onclick=signup;
   document.getElementById("gp").onkeydown=function(e){if(e.key==="Enter")go("login")}}
 function signup(){
   gc.innerHTML='<h1>Criar o meu acesso</h1><p>Usa o número de distribuidor e o email com que o teu patrocinador te inscreveu na Diamonds Team. Escolhe um PIN que só tu sabes.</p><label for="gi">Número de distribuidor</label><input id="gi" inputmode="numeric" placeholder="Só os números"><label for="gm">O teu email</label><input id="gm" type="email" inputmode="email" autocapitalize="off" autocomplete="email"><label for="gp">Escolhe um PIN (4 a 6 números)</label><input id="gp" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6"><p>A tua linha de patrocínio vê o teu nome, o teu número e os teus totais de ações. Os nomes dos teus clientes ficam só contigo.</p><div class="g-err" id="ge" role="alert"></div><button class="g-btn" id="gb" type="button">Criar acesso</button><button class="g-lnk" id="gs" type="button">Já tenho acesso</button>';
   document.getElementById("gb").onclick=function(){go("signup")};document.getElementById("gs").onclick=function(){login()}}
+function esq(id0){
+  gc.innerHTML='<h1>PIN novo</h1><p>Escreve o teu número e o email com que criaste o acesso. Enviamos-te um código por email.</p><label for="gi">Número de distribuidor</label><input id="gi" inputmode="numeric" placeholder="Só os números"><label for="gm">O teu email</label><input id="gm" type="email" inputmode="email" autocapitalize="off" autocomplete="email"><div class="g-err" id="ge" role="alert"></div><button class="g-btn" id="gb" type="button">Enviar código</button><button class="g-lnk" id="gs" type="button">Voltar</button>';
+  if(id0)document.getElementById("gi").value=id0;
+  document.getElementById("gs").onclick=function(){login()};
+  document.getElementById("gb").onclick=function(){var e=document.getElementById("ge"),b=document.getElementById("gb"),id=val("gi").replace(/\D/g,""),em=val("gm");
+    if(id.length<6){e.textContent="Escreve o teu número de distribuidor (só os números).";return}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){e.textContent="Confirma o teu email.";return}
+    e.textContent="A enviar…";b.disabled=true;
+    raw("pin_pedir",{id:id,email:em},function(r){if(!r.ok){b.disabled=false;e.textContent=r.erro||"Não deu. Tenta outra vez.";return}novo(id)})}}
+function novo(id){
+  gc.innerHTML='<h1>Vê o teu email</h1><p>Se o número e o email estiverem certos, recebes um código de 6 números dentro de 1 a 2 minutos. Vê também a pasta de spam. O código vale 15 minutos.</p><label for="gk">Código do email</label><input id="gk" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><label for="gp">Escolhe um PIN novo (4 a 6 números)</label><input id="gp" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6"><div class="g-err" id="ge" role="alert"></div><button class="g-btn" id="gb" type="button">Guardar PIN novo</button><button class="g-lnk" id="gs" type="button">Não recebi. Pedir outra vez</button><p style="text-align:center;font-size:.82rem">Se não chegar nada, fala com o teu patrocinador.</p>';
+  document.getElementById("gs").onclick=function(){esq(id)};
+  document.getElementById("gb").onclick=function(){var e=document.getElementById("ge"),b=document.getElementById("gb"),cod=val("gk").replace(/\D/g,""),pin=val("gp");
+    if(cod.length!==6){e.textContent="O código tem 6 números.";return}
+    if(!/^\d{4,6}$/.test(pin)){e.textContent="O PIN tem de ter 4 a 6 números.";return}
+    e.textContent="A guardar…";b.disabled=true;
+    raw("pin_novo",{id:id,cod:cod,pin:pin},function(r){if(!r.ok){b.disabled=false;e.textContent=r.erro||"Não deu. Tenta outra vez.";return}sv("ema_tok",r.tok);sv("ema_id",r.id);S.tok=r.tok;boot(r)})}}
 function go(a){var e=document.getElementById("ge"),b=document.getElementById("gb"),id=val("gi").replace(/\D/g,""),pin=val("gp");
   if(id.length<6){e.textContent="Escreve o teu número de distribuidor (só os números).";return}
   if(!/^\d{4,6}$/.test(pin)){e.textContent="O PIN tem de ter 4 a 6 números.";return}
